@@ -1,0 +1,90 @@
+# 数据库配置
+database:
+  path: 'stock_management.db'
+  backup_interval: 3600
+
+# API配置
+api:
+  timeout: 30
+  max_retries: 5
+  retry_delay: 2
+  request_delay: 0.5
+  tushare_token: "8fb96b4ebf7b4fa2fa5aa46307c3520c2c494f6cde723857b076e7c0"
+
+# 分析配置
+analysis:
+  tracking_days: 30
+  min_data_points: 20
+  hot_industries_count: 5
+  max_stocks_per_industry: 50
+  pre_screen_enabled: true
+  quick_scan_threshold: 35  # 快速扫描阈值
+  industry_strength_weights:
+    涨跌幅: 0.5
+    换手率: 0.3
+    上涨家数: 0.2
+    
+# 新增预筛选权重配置
+pre_screen:
+  weights:
+    momentum: 0.3
+    capital: 0.25
+    trend: 0.2
+    volatility: 0.15
+    relative_strength: 0.1
+
+# 龙头识别配置
+dragon:
+  composite_weights:
+    industry_rank: 0.3
+    capital_flow: 0.25
+    technical_strength: 0.25
+    fundamental_support: 0.1
+    market_sentiment: 0.1
+  market_cap_thresholds:
+    large_cap: 1000
+    medium_cap: 500
+    small_cap: 100
+
+# 风险管理配置
+risk_management:
+  max_position_per_stock: 0.2
+  max_drawdown_limit: -0.08
+  volatility_filter: 0.05
+  stop_loss_days: 5
+  sentiment_multipliers:
+    bullish: 1.2
+    optimistic: 1.0
+    neutral: 0.8
+    pessimistic: 0.5
+    bearish: 0.3
+
+# 日志配置
+logging:
+  level: 'INFO'
+  max_file_size: 10485760
+  backup_count: 5
+  file_path: "logs/stock_analysis.log"
+
+# 报告配置
+report:
+  output_directory: "reports"
+  performance_dashboard_path: "reports/performance_dashboard.html"
+
+dragon_analysis:
+  factor_weights:
+    strength: 0.3
+    capital: 0.25
+    timing: 0.2
+    position: 0.15
+    quality: 0.1
+    
+data:
+  column_mapping:
+    close: ['收盘', 'close', 'Close', 'CLOSE']
+    open: ['开盘', 'open', 'Open', 'OPEN']
+    high: ['最高', 'high', 'High', 'HIGH']
+    low: ['最低', 'low', 'Low', 'LOW']
+    volume: ['成交量', 'volume', 'Volume', 'VOLUME']
+    turnover: ['换手率', 'turnover', 'Turnover', 'TURNOVER']
+    change: ['涨跌幅', 'change', 'Change', 'CHANGE', 'pct_chg']
